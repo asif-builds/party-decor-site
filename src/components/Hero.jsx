@@ -1,6 +1,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import { slides } from "../data/data.js";
+import { Link } from "react-router-dom";
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -30,7 +31,9 @@ export const Hero = () => {
 
                 <p className="hero-subtitle">{slide.subtitle}</p>
 
-                <button className="btn-primary">{slide.cta}</button>
+                <Link to={`/${slide.slug}`} className="btn-primary">
+                  {slide.cta}
+                </Link>
               </div>
             </div>
           </SwiperSlide>

@@ -24,6 +24,10 @@
         @apply flex items-center justify-center gap-4 mb-12;
     }
 
+    html {
+        scroll-behavior: smooth;
+    }
+
     /* ── -------------------------------Navbar -------------------------------------------── */
     .navbar {
         @apply fixed top-0 w-full z-50 transition-all duration-300 bg-white/70 backdrop-blur-xl border-b border-purple-100 py-5;
@@ -443,43 +447,63 @@
     }
 
 
-    /*------------------- testimonials-section ------------------------------------------ */
     .testimonials-section {
-        @apply py-24 bg-slate-50 border-t border-slate-100 overflow-hidden;
+        @apply py-24 bg-slate-50 border-t border-slate-100;
+        /* overflow-hidden deliberately removed — it clips nav buttons */
     }
 
     .swiper-outer-wrapper {
-        @apply relative px-10 md:px-14;
+        @apply relative max-w-7xl mx-auto;
+        padding: 0 52px;
+        /* fixed px so buttons always have room */
     }
 
-    /* Navigation Buttons */
+    /* ── Navigation ── */
     .swiper-nav-btn {
-        @apply absolute top-1/2 -translate-y-1/2 z-10 hidden sm:flex items-center justify-center w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg border border-purple-100 text-purple-600 hover:bg-purple-600 hover:text-white transition-all duration-300;
+        @apply absolute z-10 flex items-center justify-center w-10 h-10 bg-white rounded-full shadow-lg border border-purple-100 text-purple-600 hover:bg-purple-600 hover:text-white transition-all duration-300;
+        top: 50%;
+        transform: translateY(-50%);
+        /* no hidden — always visible, buttons sit in the 52px padding zone */
     }
 
     .swiper-testimonial-prev {
-        @apply left-0;
+        left: 0;
     }
 
     .swiper-testimonial-next {
-        @apply right-0;
+        right: 0;
     }
 
     .nav-icon {
-        @apply w-4 h-4;
+        @apply w-5 h-5;
     }
 
-    /* Card Styles */
+    /* ── Slides — THIS is what fixes equal card heights ── */
+    .testimonial-swiper {
+        /* tell swiper-wrapper to stretch all slides to the tallest */
+        align-items: stretch;
+    }
+
+    .testimonial-swiper .swiper-wrapper {
+        align-items: stretch;
+    }
+
     .testimonial-slide {
-        @apply h-auto py-3;
+        @apply py-8;
+        display: flex !important;
+        height: auto !important;
     }
 
+    /* ── Testimonial Card ── */
     .testimonial-card {
-        @apply bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm relative overflow-hidden flex flex-col h-full transition-all duration-500 hover:shadow-2xl hover:shadow-purple-100/50 hover:-translate-y-2;
+        @apply bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm relative overflow-hidden flex flex-col transition-all duration-500 hover:shadow-2xl hover:shadow-purple-100/40 hover:-translate-y-2;
+        width: 100%;
+        flex: 1;
+        /* fills the flex slide so all cards reach the same height */
     }
 
     .rating-container {
-        @apply flex mb-5 relative z-10;
+        @apply flex gap-1 mb-5 relative z-10;
     }
 
     .star {
@@ -495,27 +519,29 @@
     }
 
     .testimonial-text {
-        @apply text-slate-600 italic leading-relaxed mb-6 relative z-10 font-medium flex-grow;
+        @apply text-slate-600 italic leading-relaxed mb-8 relative z-10 font-medium flex-grow text-base;
     }
 
+    /* ── Client Footer ── */
     .client-info-footer {
-        @apply mt-auto pt-4 border-t border-slate-100 relative z-10;
+        @apply mt-auto pt-6 border-t border-slate-100 relative z-10;
     }
 
-    .testimonial-bg-accent {
-        @apply absolute -bottom-10 -right-10 w-24 h-24 bg-purple-50 rounded-full blur-3xl opacity-50;
+    .client-details {
+        @apply flex flex-col gap-0.5;
     }
 
-    /* Swiper Pagination Overrides */
-    .testimonial-swiper {
-        @apply px-4 pt-8 pb-16;
-        /* Cleaned up the pb-16 from the inline Swiper class */
+    .client-name {
+        @apply text-slate-900 font-bold text-lg tracking-tight;
     }
 
+    .client-tag {
+        @apply text-purple-600 font-bold text-[10px] uppercase tracking-[0.15em];
+    }
+
+    /* ── Swiper Pagination Dots ── */
     .testimonial-swiper .swiper-pagination {
-        @apply relative mt-10;
-        bottom: 0 !important;
-        line-height: 1;
+        @apply relative mt-8 flex justify-center items-center;
     }
 
     .testimonial-swiper .swiper-pagination-bullet {
@@ -687,4 +713,190 @@
         @apply absolute -bottom-20 -left-20 w-64 h-64 bg-white/5 rounded-full blur-[100px] pointer-events-none;
     }
 
+    /*-------------------------------------- listing page ---------------------------------- */
+
+    /* ── Listing Page Layout ── */
+    .listing-page-wrapper {
+        @apply pt-32 pb-20 bg-slate-50 min-h-screen;
+    }
+
+    .listing-container {
+        @apply max-w-7xl mx-auto px-6;
+    }
+
+    .listing-header {
+        @apply text-center mb-16;
+    }
+
+    .listing-title-row {
+        @apply flex items-center justify-center gap-4 md:gap-6 mb-4;
+    }
+
+    .listing-title {
+        @apply text-3xl md:text-5xl font-black text-slate-800 tracking-tight;
+    }
+
+    .listing-subtitle {
+        @apply text-slate-500 font-medium text-lg;
+    }
+
+    /* ── Uniform Grid ── */
+    .listing-grid {
+        @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch;
+    }
+
+    .listing-card-link {
+        @apply no-underline block h-full;
+    }
+
+    /* ── Card Styling ── */
+    .package-card {
+        @apply bg-white rounded-[2rem] shadow-sm border border-slate-100 overflow-hidden flex flex-col h-full transition-all duration-500 hover:shadow-2xl hover:shadow-purple-100/50 hover:-translate-y-2;
+    }
+
+    /* FORCES ALL IMAGES TO SAME SIZE */
+    .package-image-wrapper {
+        @apply relative w-full overflow-hidden bg-slate-200;
+        aspect-ratio: 16 / 10;
+    }
+
+    .package-img {
+        @apply w-full h-full object-cover transition-transform duration-700;
+    }
+
+    .package-card:hover .package-img {
+        @apply scale-110;
+    }
+
+    .package-content {
+        @apply p-6 flex flex-col flex-grow;
+    }
+
+    .package-title {
+        @apply text-lg font-bold text-slate-800 mb-2 line-clamp-1;
+    }
+
+    .price-group {
+        @apply flex items-center gap-3 mb-6;
+    }
+
+    .package-price {
+        @apply text-xl font-black text-purple-600;
+    }
+
+    .package-original-price {
+        @apply text-sm text-slate-400 line-through font-medium;
+    }
+
+    /* Aligns all buttons perfectly at the bottom */
+    .package-btn {
+        @apply btn-primary w-full mt-auto text-sm py-2.5;
+    }
+
+    /*-------------------------------------- service page ---------------------------------- */
+
+    .service-detail-wrapper {
+        @apply pt-32 pb-20 bg-slate-50 min-h-screen;
+    }
+
+    .service-detail-container {
+        @apply max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12;
+    }
+
+    /* ── Visuals ── */
+    .main-image-container {
+        @apply relative rounded-[2.5rem] overflow-hidden shadow-2xl shadow-purple-100 border border-white;
+        aspect-ratio: 4 / 5;
+    }
+
+    .main-service-img {
+        @apply w-full h-full object-cover;
+    }
+
+    .discount-tag {
+        @apply absolute top-6 right-6 bg-white/90 backdrop-blur-md text-purple-600 font-bold px-4 py-2 rounded-full shadow-sm;
+    }
+
+    .thumbnail-grid {
+        @apply flex gap-4 mt-6;
+    }
+
+    .thumb-wrapper {
+        @apply w-20 h-20 rounded-2xl overflow-hidden border-2 border-white shadow-sm cursor-pointer opacity-70 hover:opacity-100 transition-all;
+    }
+
+    .thumb-img {
+        @apply w-full h-full object-cover;
+    }
+
+    /* ── Info Card ── */
+    .service-info-card {
+        @apply bg-white p-8 md:p-12 rounded-[2.5rem] shadow-xl shadow-slate-200/50 flex flex-col h-fit sticky top-32;
+    }
+
+    .service-name {
+        @apply text-3xl md:text-4xl font-black text-slate-800 mb-4 tracking-tight;
+    }
+
+    .service-price-row {
+        @apply flex items-center gap-4 mb-8;
+    }
+
+    .current-price {
+        @apply text-3xl font-black text-purple-600;
+    }
+
+    .old-price {
+        @apply text-xl text-slate-300 line-through font-medium;
+    }
+
+    /* ── Form Styling ── */
+    .form-title {
+        @apply text-lg font-bold text-slate-700 mb-6 flex items-center gap-2;
+    }
+
+    .input-group {
+        @apply space-y-4 mb-8;
+    }
+
+    .vibe-input,
+    .vibe-textarea {
+        @apply w-full bg-slate-50 border border-slate-100 px-5 py-4 rounded-2xl text-slate-700 outline-none focus:border-purple-300 focus:bg-white transition-all duration-300 placeholder:text-slate-400;
+    }
+
+    .vibe-textarea {
+        @apply h-24 resize-none;
+    }
+
+    /* ── Buttons ── */
+    .action-buttons {
+        @apply flex flex-col gap-4;
+    }
+
+    .whatsapp-btn {
+        @apply w-full bg-[#25D366] text-white py-4 rounded-2xl font-bold shadow-lg shadow-green-100 hover:bg-[#20ba5a] hover:-translate-y-1 transition-all;
+    }
+
+    .email-btn {
+        @apply w-full border-2 border-purple-600 text-purple-600 py-4 rounded-2xl font-bold hover:bg-purple-50 transition-all;
+    }
+
+    .form-note {
+        @apply text-center text-xs text-slate-400 mt-6 font-medium;
+    }
+
+    /* ── Mobile Tweaks ── */
+    @media (max-width: 768px) {
+        .service-detail-wrapper {
+            @apply pt-24;
+        }
+
+        .service-info-card {
+            @apply p-6;
+        }
+
+        .main-image-container {
+            aspect-ratio: 1/1;
+        }
+    }
 }

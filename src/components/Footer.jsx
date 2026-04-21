@@ -6,6 +6,9 @@ import {
   FaEnvelope,
 } from "react-icons/fa";
 
+import { categories } from "../data/data";
+import { Link } from "react-router-dom";
+
 export const Footer = () => {
   return (
     <footer className="footer-container">
@@ -49,11 +52,6 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="footer-link">
-                  Gallery
-                </a>
-              </li>
-              <li>
                 <a href="#testimonials" className="footer-link">
                   Client Stories
                 </a>
@@ -65,26 +63,13 @@ export const Footer = () => {
           <div>
             <h4 className="footer-heading">Services</h4>
             <ul className="footer-link-list">
-              <li>
-                <a href="#" className="footer-link">
-                  Birthday Parties
-                </a>
-              </li>
-              <li>
-                <a href="#" className="footer-link">
-                  Anniversary Decor
-                </a>
-              </li>
-              <li>
-                <a href="#" className="footer-link">
-                  Corporate Events
-                </a>
-              </li>
-              <li>
-                <a href="#" className="footer-link">
-                  Baby Showers
-                </a>
-              </li>
+              {categories.map((cat) => (
+                <li key={cat.id}>
+                  <Link to={`/${cat.slug}`} className="footer-link">
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

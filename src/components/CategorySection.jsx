@@ -1,10 +1,10 @@
 import { categories } from "../data/data.js";
+import { Link } from "react-router-dom";
 
 export const CategorySection = () => {
   return (
-    <section className="category-section">
+    <section className="category-section" id="packages">
       <div className="category-container">
-        {/* Heading Area */}
         <div className="category-heading">
           <div className="category-title-row">
             <div className="title-line" />
@@ -16,15 +16,20 @@ export const CategorySection = () => {
           </p>
         </div>
 
-        {/* Categories Grid */}
+        {/* GRID */}
         <div className="category-grid">
           {categories.map((cat) => (
-            <div key={cat.id} className="category-item group cursor-pointer">
+            <Link
+              to={`/${cat.slug}`}
+              key={cat.id}
+              className="category-item group"
+            >
               <div className="category-image-wrapper">
                 <img src={cat.image} alt={cat.name} className="category-img" />
               </div>
+
               <p className="category-text">{cat.name}</p>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

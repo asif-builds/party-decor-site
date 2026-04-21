@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,7 +19,7 @@ export function Navbar() {
 
       <div className="nav-container">
         {/* Logo Section */}
-        <div className="logo-wrapper group cursor-pointer">
+        <Link to="/" className="logo-wrapper group cursor-pointer">
           <div className="relative">
             <Sparkles
               className="logo-icon text-purple-600 group-hover:rotate-12 transition-transform"
@@ -30,20 +31,33 @@ export function Navbar() {
             <h1 className="logo-text">THE VIBE</h1>
             <p className="tagline">Kolkata's Best party organiser</p>
           </div>
-        </div>
+        </Link>
 
         {/* Desktop Links */}
         <ul className="nav-links">
-          {["Packages", "Gallery", "Contact"].map((item) => (
-            <li key={item} className="nav-link-wrapper">
-              <a href={`#${item.toLowerCase()}`} className="nav-link">
-                {item}
-              </a>
-              <span className="nav-link-dot" />
-            </li>
-          ))}
+          <li className="nav-link-wrapper">
+            <a href="#home" className="nav-link">
+              Home
+            </a>
+            <span className="nav-link-dot" />
+          </li>
+
+          <li className="nav-link-wrapper">
+            <a href="#packages" className="nav-link">
+              Packages
+            </a>
+            <span className="nav-link-dot" />
+          </li>
+
+          <li className="nav-link-wrapper">
+            <a href="#contact" className="nav-link">
+              Contact
+            </a>
+            <span className="nav-link-dot" />
+          </li>
+
           <li>
-            <a href="#" className="btn-primary">
+            <a href="#contact" className="btn-primary">
               Book the Vibe
             </a>
           </li>

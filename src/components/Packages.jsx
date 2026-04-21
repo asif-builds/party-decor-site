@@ -18,8 +18,8 @@ export const Packages = () => {
         </div>
 
         <div className="packages-grid">
-          {packages.map((pkg, index) => (
-            <PackageCard key={index} pkg={pkg} />
+          {packages.map((pkg) => (
+            <PackageCard key={pkg.id} pkg={pkg} />
           ))}
         </div>
       </div>

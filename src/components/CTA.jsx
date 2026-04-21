@@ -1,6 +1,6 @@
 export const CTA = () => {
   return (
-    <section className="cta-section">
+    <section className="cta-section" id="contact">
       {/* Decorative background blobs */}
       <div className="cta-blob-top"></div>
       <div className="cta-blob-bottom"></div>

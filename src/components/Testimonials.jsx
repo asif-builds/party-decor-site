@@ -1,10 +1,14 @@
+import { useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, Navigation } from "swiper/modules";
 import { reviews } from "../data/data";
 
 export const Testimonials = () => {
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
+
   return (
-    <section className="testimonials-section">
+    <section className="testimonials-section" id="testimonials">
       <div className="section-container">
         <div className="heading-with-lines">
           <div className="title-line"></div>
@@ -13,13 +17,15 @@ export const Testimonials = () => {
         </div>
 
         <div className="swiper-outer-wrapper">
-          {/* Custom Prev Arrow */}
-          <button className="swiper-nav-btn swiper-testimonial-prev">
+          <button
+            ref={prevRef}
+            className="swiper-nav-btn swiper-testimonial-prev"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
-              strokeWidth={2.5}
+              strokeWidth={3}
               stroke="currentColor"
               className="nav-icon"
             >
@@ -31,13 +37,15 @@ export const Testimonials = () => {
             </svg>
           </button>
 
-          {/* Custom Next Arrow */}
-          <button className="swiper-nav-btn swiper-testimonial-next">
+          <button
+            ref={nextRef}
+            className="swiper-nav-btn swiper-testimonial-next"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
-              strokeWidth={2.5}
+              strokeWidth={3}
               stroke="currentColor"
               className="nav-icon"
             >
@@ -55,22 +63,32 @@ export const Testimonials = () => {
             slidesPerView={1}
             loop={true}
             navigation={{
-              prevEl: ".swiper-testimonial-prev",
-              nextEl: ".swiper-testimonial-next",
+              prevEl: prevRef.current,
+              nextEl: nextRef.current,
             }}
-            autoplay={{ delay: 4000, disableOnInteraction: false }}
-            pagination={{ clickable: true, dynamicBullets: false }}
+            onSwiper={(swiper) => {
+              // Re-init navigation after refs are attached
+              setTimeout(() => {
+                if (swiper.params && swiper.navigation) {
+                  swiper.params.navigation.prevEl = prevRef.current;
+                  swiper.params.navigation.nextEl = nextRef.current;
+                  swiper.navigation.destroy();
+                  swiper.navigation.init();
+                  swiper.navigation.update();
+                }
+              });
+            }}
+            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            pagination={{ clickable: true }}
             breakpoints={{
-              640: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 },
+              640: { slidesPerView: 2, spaceBetween: 24 },
+              1024: { slidesPerView: 3, spaceBetween: 24 },
             }}
             className="testimonial-swiper"
           >
             {reviews.map((review, index) => (
               <SwiperSlide key={index} className="testimonial-slide">
                 <div className="testimonial-card">
-                  <span className="quote-icon">"</span>
-
                   <div className="rating-container">
                     {[...Array(5)].map((_, i) => (
                       <span
@@ -81,15 +99,13 @@ export const Testimonials = () => {
                       </span>
                     ))}
                   </div>
-
                   <p className="testimonial-text">"{review.text}"</p>
-
                   <div className="client-info-footer">
-                    <span className="client-name">{review.name}</span>
-                    <span className="client-tag">{review.tag}</span>
+                    <div className="client-details">
+                      <span className="client-name">{review.name}</span>
+                      <span className="client-tag">{review.tag}</span>
+                    </div>
                   </div>
-
-                  <div className="testimonial-bg-accent"></div>
                 </div>
               </SwiperSlide>
             ))}
