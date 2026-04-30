@@ -14,7 +14,7 @@ export const PackageCard = ({ pkg }) => {
         <div className="package-content">
           <h3 className="package-title">{pkg.title}</h3>
 
-          <p className="package-price">{pkg.price}</p>
+          <p className="package-price">₹{pkg.price.toLocaleString("en-IN")}</p>
 
           <ul className="package-features">
             {pkg.features.map((feature, index) => (

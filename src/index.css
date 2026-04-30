@@ -885,6 +885,15 @@
         @apply text-center text-xs text-slate-400 mt-6 font-medium;
     }
 
+    /* ── Form Validation Styles ── */
+    .input-error {
+        @apply border-red-400 ring-1 ring-red-400;
+    }
+
+    .field-error {
+        @apply text-red-400 text-xs mt-1 ml-1;
+    }
+
     /* ── Mobile Tweaks ── */
     @media (max-width: 768px) {
         .service-detail-wrapper {

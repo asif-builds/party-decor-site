@@ -8,11 +8,11 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
 
+      {/* Service page — must come before the wildcard /:slug */}
+      <Route path="/service/:id" element={<ServicePage />} />
+
       {/* Dynamic category route */}
       <Route path="/:slug" element={<ListingPage />} />
-
-      {/* Service page */}
-      <Route path="/service/:id" element={<ServicePage />} />
     </Routes>
   );
 }

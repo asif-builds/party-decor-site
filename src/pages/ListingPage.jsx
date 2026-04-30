@@ -59,10 +59,10 @@ export const ListingPage = () => {
 
           {/* Grid Section */}
           <div className="listing-grid">
-            {services.map((item, index) => (
+            {services.map((item) => (
               <Link
                 to={`/service/${item.id}`}
-                key={index}
+                key={item.id}
                 className="listing-card-link"
               >
                 <div className="package-card">

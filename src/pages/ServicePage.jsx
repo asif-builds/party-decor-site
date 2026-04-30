@@ -1,7 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { Navbar } from "../components/Navbar";
-import emailjs from "emailjs-com";
 
 import {
   birthdayPackages,
@@ -13,8 +12,11 @@ import {
   babyPackages,
 } from "../data/data";
 
+// Central contact — update once here, reflects everywhere
+const WHATSAPP_NUMBER = "918013071196";
+
 export const ServicePage = () => {
-  const { id } = useParams(); // ✅ only id
+  const { id } = useParams();
 
   const [form, setForm] = useState({
     name: "",
@@ -24,7 +26,8 @@ export const ServicePage = () => {
     address: "",
   });
 
-  // ✅ combine all services
+  const [errors, setErrors] = useState({});
+
   const allServices = [
     ...birthdayPackages,
     ...balloonPackages,
@@ -35,7 +38,6 @@ export const ServicePage = () => {
     ...babyPackages,
   ];
 
-  // ✅ find service by id
   const service = allServices.find((item) => item.id === id);
 
   if (!service) {
@@ -44,11 +46,35 @@ export const ServicePage = () => {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    if (errors[e.target.name]) {
+      setErrors({ ...errors, [e.target.name]: "" });
+    }
+  };
+
+  const validate = () => {
+    const newErrors = {};
+    if (!form.name.trim() || form.name.trim().length < 2)
+      newErrors.name = "Please enter your full name";
+    if (!/^[6-9]\d{9}$/.test(form.phone))
+      newErrors.phone = "Enter a valid 10-digit Indian mobile number";
+    if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+      newErrors.email = "Enter a valid email address";
+    if (!form.date) newErrors.date = "Please select an event date";
+    else {
+      const selected = new Date(form.date);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (selected < today) newErrors.date = "Event date cannot be in the past";
+    }
+    if (!form.address.trim())
+      newErrors.address = "Please enter the event address";
+    return newErrors;
   };
 
   const sendWhatsApp = () => {
-    if (!form.name || !form.phone) {
-      alert("Please fill name and phone");
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
     }
 
@@ -56,37 +82,15 @@ export const ServicePage = () => {
 
 Name: ${form.name}
 Phone: ${form.phone}
-Email: ${form.email}
-Date: ${form.date}
+Email: ${form.email || "Not provided"}
+Event Date: ${form.date}
 Address: ${form.address}
 
 Service: ${service.name}
-Price: ₹${service.price}`;
+Price: ₹${service.price.toLocaleString("en-IN")}`;
 
-    const url = `https://wa.me/918013071196?text=${encodeURIComponent(message)}`;
-
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
-  };
-
-  const sendEmail = () => {
-    if (!form.name || !form.phone || !form.email) {
-      alert("Please fill required fields");
-      return;
-    }
-
-    emailjs
-      .send(
-        "YOUR_SERVICE_ID",
-        "YOUR_TEMPLATE_ID",
-        {
-          ...form,
-          service: service.name,
-          price: service.price,
-        },
-        "YOUR_PUBLIC_KEY",
-      )
-      .then(() => alert("Email sent successfully!"))
-      .catch(() => alert("Failed to send email"));
   };
 
   return (
@@ -103,7 +107,6 @@ Price: ₹${service.price}`;
                 alt={service.name}
                 className="main-service-img"
               />
-
               {service.discount && (
                 <div className="discount-tag">{service.discount}% OFF</div>
               )}
@@ -126,12 +129,14 @@ Price: ₹${service.price}`;
           <div className="service-info-card">
             <div className="service-header">
               <h1 className="service-name">{service.name}</h1>
-
               <div className="service-price-row">
-                <span className="current-price">₹{service.price}</span>
-
+                <span className="current-price">
+                  ₹{service.price.toLocaleString("en-IN")}
+                </span>
                 {service.originalPrice && (
-                  <span className="old-price">₹{service.originalPrice}</span>
+                  <span className="old-price">
+                    ₹{service.originalPrice.toLocaleString("en-IN")}
+                  </span>
                 )}
               </div>
             </div>
@@ -141,54 +146,77 @@ Price: ₹${service.price}`;
               <h3 className="form-title">Book Your Decoration</h3>
 
               <div className="input-group">
-                <input
-                  name="name"
-                  placeholder="Full Name"
-                  onChange={handleChange}
-                  className="vibe-input"
-                />
+                <div>
+                  <input
+                    name="name"
+                    placeholder="Full Name *"
+                    value={form.name}
+                    onChange={handleChange}
+                    className={`vibe-input ${errors.name ? "input-error" : ""}`}
+                  />
+                  {errors.name && <p className="field-error">{errors.name}</p>}
+                </div>
 
-                <input
-                  name="phone"
-                  placeholder="Mobile Number"
-                  onChange={handleChange}
-                  className="vibe-input"
-                />
+                <div>
+                  <input
+                    name="phone"
+                    placeholder="Mobile Number * (10 digits)"
+                    value={form.phone}
+                    onChange={handleChange}
+                    maxLength={10}
+                    className={`vibe-input ${errors.phone ? "input-error" : ""}`}
+                  />
+                  {errors.phone && (
+                    <p className="field-error">{errors.phone}</p>
+                  )}
+                </div>
 
-                <input
-                  name="email"
-                  placeholder="Email Address"
-                  onChange={handleChange}
-                  className="vibe-input"
-                />
+                <div>
+                  <input
+                    name="email"
+                    placeholder="Email Address (optional)"
+                    value={form.email}
+                    onChange={handleChange}
+                    className={`vibe-input ${errors.email ? "input-error" : ""}`}
+                  />
+                  {errors.email && (
+                    <p className="field-error">{errors.email}</p>
+                  )}
+                </div>
 
-                <input
-                  name="date"
-                  type="date"
-                  onChange={handleChange}
-                  className="vibe-input"
-                />
+                <div>
+                  <input
+                    name="date"
+                    type="date"
+                    value={form.date}
+                    onChange={handleChange}
+                    className={`vibe-input ${errors.date ? "input-error" : ""}`}
+                  />
+                  {errors.date && <p className="field-error">{errors.date}</p>}
+                </div>
 
-                <textarea
-                  name="address"
-                  placeholder="Event Address"
-                  onChange={handleChange}
-                  className="vibe-textarea"
-                />
+                <div>
+                  <textarea
+                    name="address"
+                    placeholder="Event Address *"
+                    value={form.address}
+                    onChange={handleChange}
+                    className={`vibe-textarea ${errors.address ? "input-error" : ""}`}
+                  />
+                  {errors.address && (
+                    <p className="field-error">{errors.address}</p>
+                  )}
+                </div>
               </div>
 
               <div className="action-buttons">
                 <button onClick={sendWhatsApp} className="whatsapp-btn">
                   Book on WhatsApp
                 </button>
-
-                <button onClick={sendEmail} className="email-btn">
-                  Book via Email
-                </button>
               </div>
 
               <p className="form-note">
-                We’ll contact you instantly to confirm the vibes!
+                We'll contact you instantly to confirm the vibes!
               </p>
             </div>
           </div>

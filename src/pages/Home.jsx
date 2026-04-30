@@ -11,7 +11,12 @@ import { CTA } from "../components/CTA";
 import { Footer } from "../components/Footer";
 import { PackageSlider } from "../components/PackageSlider";
 
-import { birthdayPackages, balloonPackages } from "../data/data.js";
+import {
+  birthdayPackages,
+  balloonPackages,
+  kidsPackages,
+  anniversaryPackages,
+} from "../data/data.js";
 
 export const Home = () => {
   // ✅ Scroll to top when coming to home
@@ -50,13 +55,13 @@ export const Home = () => {
 
         <PackageSlider
           title="Kids Theme Decorations"
-          packages={birthdayPackages}
+          packages={kidsPackages}
           slug="kids-theme"
         />
 
         <PackageSlider
           title="Anniversary Decorations"
-          packages={balloonPackages}
+          packages={anniversaryPackages}
           slug="anniversary-decor"
         />
       </section>

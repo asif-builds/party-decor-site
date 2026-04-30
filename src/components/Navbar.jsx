@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -12,13 +14,37 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // After navigating home, scroll to the target section if state is set
+  useEffect(() => {
+    if (location.pathname === "/" && location.state?.scrollTo) {
+      const el = document.getElementById(location.state.scrollTo);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+      // Clear state so back-navigation doesn't re-scroll
+      window.history.replaceState({}, "");
+    }
+  }, [location]);
+
+  const handleNavClick = (sectionId) => {
+    setIsOpen(false);
+    if (location.pathname === "/") {
+      // Already on home — just scroll
+      document
+        .getElementById(sectionId)
+        ?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      // On inner page — navigate home with scroll target in state
+      navigate("/", { state: { scrollTo: sectionId } });
+    }
+  };
+
   return (
     <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
-      {/* Background layer for smooth scroll effect */}
       <div className="navbar-bg" />
 
       <div className="nav-container">
-        {/* Logo Section */}
+        {/* Logo */}
         <Link to="/" className="logo-wrapper group cursor-pointer">
           <div className="relative">
             <Sparkles
@@ -36,30 +62,36 @@ export function Navbar() {
         {/* Desktop Links */}
         <ul className="nav-links">
           <li className="nav-link-wrapper">
-            <a href="#home" className="nav-link">
+            <button onClick={() => handleNavClick("home")} className="nav-link">
               Home
-            </a>
+            </button>
             <span className="nav-link-dot" />
           </li>
-
           <li className="nav-link-wrapper">
-            <a href="#packages" className="nav-link">
+            <button
+              onClick={() => handleNavClick("packages")}
+              className="nav-link"
+            >
               Packages
-            </a>
+            </button>
             <span className="nav-link-dot" />
           </li>
-
           <li className="nav-link-wrapper">
-            <a href="#contact" className="nav-link">
+            <button
+              onClick={() => handleNavClick("contact")}
+              className="nav-link"
+            >
               Contact
-            </a>
+            </button>
             <span className="nav-link-dot" />
           </li>
-
           <li>
-            <a href="#contact" className="btn-primary">
+            <button
+              onClick={() => handleNavClick("contact")}
+              className="btn-primary"
+            >
               Book the Vibe
-            </a>
+            </button>
           </li>
         </ul>
 
@@ -69,25 +101,31 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu (Matches the new theme) */}
+      {/* Mobile Menu */}
       <div className={`mobile-menu ${isOpen ? "open" : ""}`}>
         <ul className="mobile-nav-links">
-          {["Packages", "Gallery", "Contact"].map((item) => (
-            <li key={item}>
-              <a
-                href={`#${item.toLowerCase()}`}
-                onClick={() => setIsOpen(false)}
+          {[
+            { label: "Home", id: "home" },
+            { label: "Packages", id: "packages" },
+            { label: "Contact", id: "contact" },
+          ].map((item) => (
+            <li key={item.id}>
+              <button
+                onClick={() => handleNavClick(item.id)}
                 className="mobile-nav-link"
               >
-                {item}
-              </a>
+                {item.label}
+              </button>
             </li>
           ))}
           <hr className="mobile-divider opacity-20" />
           <li>
-            <a href="#" className="btn-primary btn-primary--block">
+            <button
+              onClick={() => handleNavClick("contact")}
+              className="btn-primary btn-primary--block"
+            >
               Book Now
-            </a>
+            </button>
           </li>
         </ul>
       </div>

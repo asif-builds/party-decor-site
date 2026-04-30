@@ -1,14 +1,14 @@
 //-------------- hero images-----------//
 import hero1 from "../assets/hero1.png";
-import hero2 from "../assets/hero2.png";
+import hero2 from "../assets/hero2.webp";
 import hero3 from "../assets/hero3.png";
 import hero4 from "../assets/hero4.png";
 
 //-------------- other images------------//
-import pkg1 from "../assets/pkg1.jpg";
-import pkg2 from "../assets/pkg2.jpg";
-import pkg3 from "../assets/pkg3.jpg";
-import pkg4 from "../assets/pkg4.jpg";
+import pkg1 from "../assets/pkg1.webp";
+import pkg2 from "../assets/pkg2.webp";
+import pkg3 from "../assets/pkg3.webp";
+import pkg4 from "../assets/pkg4.webp";
 
 //-------------- hero data------------//
 
@@ -132,6 +132,22 @@ export const birthdayPackages = [
     originalPrice: 9999,
     discount: 20,
   },
+  {
+    id: "birthday-4",
+    name: "Luxury Birthday Experience",
+    image: pkg4,
+    price: 7999,
+    originalPrice: 9999,
+    discount: 20,
+  },
+  {
+    id: "birthday-4",
+    name: "Luxury Birthday Experience",
+    image: pkg4,
+    price: 7999,
+    originalPrice: 9999,
+    discount: 20,
+  },
 ];
 
 //-------------- Balloon Decorations data------------//
@@ -160,6 +176,22 @@ export const balloonPackages = [
     price: 2999,
     originalPrice: 3799,
     discount: 21,
+  },
+  {
+    id: "balloon-4",
+    name: "Full Balloon Theme Setup",
+    image: pkg4,
+    price: 4499,
+    originalPrice: 5499,
+    discount: 18,
+  },
+  {
+    id: "balloon-4",
+    name: "Full Balloon Theme Setup",
+    image: pkg4,
+    price: 4499,
+    originalPrice: 5499,
+    discount: 18,
   },
   {
     id: "balloon-4",
@@ -198,6 +230,30 @@ export const kidsPackages = [
     originalPrice: 7499,
     discount: 20,
   },
+  {
+    id: "kids-3",
+    name: "Princess Theme",
+    image: pkg4,
+    price: 5999,
+    originalPrice: 7499,
+    discount: 20,
+  },
+  {
+    id: "kids-3",
+    name: "Princess Theme",
+    image: pkg4,
+    price: 5999,
+    originalPrice: 7499,
+    discount: 20,
+  },
+  {
+    id: "kids-3",
+    name: "Princess Theme",
+    image: pkg4,
+    price: 5999,
+    originalPrice: 7499,
+    discount: 20,
+  },
 ];
 
 //-------------- anniversary Packages data------------//
@@ -211,6 +267,7 @@ export const anniversaryPackages = [
     originalPrice: 3999,
     discount: 25,
   },
+
   {
     id: "anniversary-2",
     name: "Candle Light Decor",
@@ -218,6 +275,30 @@ export const anniversaryPackages = [
     price: 3499,
     originalPrice: 4499,
     discount: 22,
+  },
+  {
+    id: "anniversary-3",
+    name: "Luxury Anniversary Setup",
+    image: pkg3,
+    price: 6999,
+    originalPrice: 8999,
+    discount: 20,
+  },
+  {
+    id: "anniversary-3",
+    name: "Luxury Anniversary Setup",
+    image: pkg3,
+    price: 6999,
+    originalPrice: 8999,
+    discount: 20,
+  },
+  {
+    id: "anniversary-3",
+    name: "Luxury Anniversary Setup",
+    image: pkg3,
+    price: 6999,
+    originalPrice: 8999,
+    discount: 20,
   },
   {
     id: "anniversary-3",
@@ -293,68 +374,69 @@ export const babyPackages = [
 ];
 
 //-------------- popular packages data------------//
+// IDs reference the category-specific arrays above so ServicePage finds them correctly
 
 export const packages = [
   {
     id: "birthday-1",
     title: "Basic Birthday Decor",
-    price: "₹1999",
+    price: 1999,
     image: pkg1,
     features: ["Balloon setup", "Birthday foil", "Basic decoration"],
   },
   {
     id: "birthday-2",
     title: "Standard Birthday Setup",
-    price: "₹2999",
+    price: 2999,
     image: pkg2,
     features: ["Balloons + backdrop", "Name foil", "Table decor"],
   },
   {
-    id: "birthday-3",
+    id: "birthday-4",
     title: "Premium Birthday Setup ✨",
-    price: "₹6999",
+    price: 7999,
     image: pkg3,
     features: ["Backdrop + lights", "Premium balloons", "Custom theme"],
   },
   {
     id: "anniversary-1",
     title: "Romantic Surprise Setup",
-    price: "₹3999",
+    price: 2999,
     image: pkg4,
     features: ["Balloons + lights", "Bed decoration", "Name customization"],
   },
   {
     id: "anniversary-2",
     title: "Anniversary Decoration",
-    price: "₹2999",
+    price: 3499,
     image: pkg1,
     features: ["Romantic balloons", "Candles setup", "Special arrangement"],
   },
   {
     id: "kids-1",
     title: "Kids Theme Party",
-    price: "₹4999",
+    price: 4999,
     image: pkg2,
     features: ["Theme balloons", "Cartoon setup", "Backdrop decoration"],
   },
   {
     id: "baby-1",
     title: "Baby Shower Decor",
-    price: "₹3999",
+    price: 3999,
     image: pkg3,
     features: ["Theme setup", "Balloon arch", "Custom colors"],
   },
   {
     id: "baby-2",
     title: "Welcome Baby Setup",
-    price: "₹2999",
+    price: 4499,
     image: pkg4,
     features: ["Balloon decor", "Name board", "Cute theme"],
   },
   {
     id: "room-1",
     title: "Custom Event Decor",
-    price: "Starting ₹4999",
+    price: 4999,
     image: pkg1,
     features: ["Fully customizable", "Premium setup", "Any occasion"],
   },
